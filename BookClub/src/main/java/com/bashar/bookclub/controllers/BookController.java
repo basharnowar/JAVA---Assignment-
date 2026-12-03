@@ -3,6 +3,7 @@ package com.bashar.bookclub.controllers;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -72,6 +73,19 @@ public class BookController {
 		bookService.updateBook(book);
 		return "redirect:/home";
 	}
+	
+	@DeleteMapping("/books/{id}")
+	public String destroy(@PathVariable("id") Long id, HttpSession session) {
+		Long userId = (Long) session.getAttribute("userId");
+		Book user = bookService.findBook(id);
+		if (user == null || !user.getUser().getId().equals(userId)) {
+			return "redirect:/home";
+		}
+		
+		bookService.deleteBook(id);
+		return "redirect:/home";
+	}
+	
 	
 	
 

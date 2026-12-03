@@ -21,8 +21,8 @@
 
         <h1 class="text-2xl font-bold mb-1"><c:out value="${book.title}"/></h1>
         <p class="text-gray-500 mb-6">
-            by <c:out value="${book.author}"/>
-            &middot; posted by <c:out value="${book.user.userName}"/>
+             <c:out value="${book.user.userName}"/>
+            &middot;  by <c:out value="${book.author}"/>
         </p>
 
         <h2 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-2">Thoughts</h2>
@@ -32,6 +32,11 @@
             class="inline-block bg-blue-600 text-white rounded px-6 py-2 font-medium hover:bg-blue-700">
             Edit
         </a>
+        
+        	<form action="/books/${book.id}" method="post" class="inline-block bg-blue-600 text-white rounded px-6 py-2 font-medium hover:bg-blue-700">
+							<input type="hidden" name="_method" value="delete">
+							<input type="submit" value="Delete">
+						</form>
 
     </div>
 </div>

@@ -38,6 +38,10 @@ public class BookService {
 	public Book updateBook(Book book) {
 		return bookRepo.save(book);
 	}
+	
+	public void deleteBook(Long id) {
+		bookRepo.deleteById(id);
+	}
 
 
 }
